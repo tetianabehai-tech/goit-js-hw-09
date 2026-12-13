@@ -1,5 +1,5 @@
-import SimpleLightbox from 'simplelightbox';
-import 'simplelightbox/dist/simple-lightbox.min.css';
+import GLightbox from 'glightbox';
+import 'glightbox/dist/css/glightbox.min.css';
 
 const images = [
   {
@@ -72,7 +72,7 @@ const gallery = document.querySelector('.gallery');
 const markup = images
   .map(
     ({ preview, original, description }) => `<li class="gallery-item">
-  <a class="gallery-link" href="${original}">
+  <a class="gallery-link" href="${original}" data-description="${description}">
     <img class="gallery-image" src="${preview}" alt="${description}" />
   </a>
 </li>`
@@ -81,8 +81,7 @@ const markup = images
 
 gallery.insertAdjacentHTML('beforeend', markup);
 
-const lightbox = new SimpleLightbox('.gallery a', {
-  captionsData: 'alt',
-  captionPosition: 'bottom',
-  captionDelay: 250,
+const lightbox = GLightbox({
+  selector: '.gallery-link',
+  loop: true,
 });
